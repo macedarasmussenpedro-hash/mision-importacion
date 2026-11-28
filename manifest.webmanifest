@@ -1,0 +1,17 @@
+{
+  "name": "Misión Importación",
+  "short_name": "Misión Import",
+  "description": "Juego educativo de importación: libera la carga en el Callao. Por el Lic. Pedro Maceda Rasmussen.",
+  "lang": "es",
+  "start_url": "./?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e4d5a",
+  "theme_color": "#0e4d5a",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Misión Importación</title>
+<meta name="description" content="Juego educativo de importación: libera la carga en el Callao. Por el Lic. Pedro Maceda Rasmussen.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e4d5a">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Misión Import">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="Misión Importación">
+<meta property="og:description" content="Descarga gratis el juego y libera la carga en el Callao.">
+<meta property="og:image" content="icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1d22);--ink:light-dark(#10262c,#e9f2f3);--soft:light-dark(#5a6f74,#9fb6ba);
+--sea:light-dark(#0e4d5a,#0f5e6d);--sea2:light-dark(#e6f0f1,#10313a);--acc:#e4572e;--ok:#1f8a5b;--bad:#c23b22;
+--card:light-dark(#f4f8f8,#122a31);--line:light-dark(#d4e1e3,#23434b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:"Saira Stencil One",Archivo,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(38px,7vw,64px)}h2{font-size:clamp(28px,4.5vw,40px)}h3{font-size:22px}
+.top{background:var(--sea);color:#fff;padding-top:env(safe-area-inset-top)}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,16px)}
+.scene{display:block;width:100%;height:auto}
+.hud{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;font-weight:600}
+.hud small{opacity:.8;font-weight:400}
+.btn{font:600 16px Archivo,sans-serif;min-height:46px;padding:10px 20px;border-radius:6px;border:2px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn:focus-visible,.opt:focus-visible,.cont:focus-visible,.tab:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.lead{font-size:18px;max-width:62ch}
+.yard{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:20px}
+.cont{position:relative;text-align:left;border:0;border-radius:4px;padding:18px 16px 16px;color:#fff;cursor:pointer;font:inherit;min-height:150px;
+background:repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 3px,transparent 3px 18px),var(--c);box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.cont b{display:block;font-family:"Saira Stencil One";font-weight:400;font-size:24px;line-height:1.05;margin:6px 0}
+.cont .st{position:absolute;right:12px;top:12px;font-size:13px;background:rgba(0,0,0,.35);padding:2px 8px;border-radius:3px}
+.cont.done{outline:4px solid var(--ok)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:clamp(18px,3vw,28px);margin-top:18px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:#fff;background:var(--c,var(--sea));padding:3px 10px;border-radius:3px;margin-bottom:10px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 18px}.bar i{display:block;height:100%;background:var(--acc);transition:width .4s}
+.q{font-size:19px;font-weight:600;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;font:16px/1.4 Archivo,sans-serif;padding:12px 14px;min-height:48px;border-radius:6px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--sea)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.fb{margin-top:14px;padding:14px;border-left:5px solid var(--ok);background:var(--bg);border-radius:4px}
+.fb.no{border-color:var(--bad)}
+.big{font-family:"Saira Stencil One";font-size:clamp(56px,12vw,96px);line-height:1;color:var(--acc)}
+.cmp{display:grid;gap:14px;margin-top:10px}
+.cmp .l{display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:600}
+.cmp .l span{white-space:nowrap;font-weight:400;color:var(--soft)}
+.m{height:14px;border-radius:3px;background:var(--line);margin-top:4px;overflow:hidden}.m i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--soft);margin-top:12px}.legend i{display:inline-block;width:14px;height:14px;border-radius:2px;vertical-align:-2px;margin-right:6px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.tab{font:600 15px Archivo,sans-serif;min-height:44px;padding:8px 14px;border-radius:6px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tab[aria-selected=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}td.n,th.n{text-align:right;white-space:nowrap}
+.doc p,.doc li{max-width:70ch}.doc ul{padding-left:1.2em}
+.foot{color:var(--soft);font-size:14px;margin-top:30px;padding-bottom:90px}
+.hide{display:none!important}
+/* Barra de descarga de la app */
+#install{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#10262c;color:#fff;box-shadow:0 -4px 18px rgba(0,0,0,.3);padding:12px max(4vw,14px) calc(12px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center}
+#install img{width:46px;height:46px;border-radius:10px;flex:none}
+#install .t{flex:1;font-size:14px;line-height:1.3}#install .t b{display:block;font-size:16px}
+#install .x{background:none;border:0;color:#9fb6ba;font-size:24px;cursor:pointer;padding:4px 8px}
+#ios{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+#ios .box{background:var(--bg);color:var(--ink);border-radius:14px 14px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));max-width:520px;width:100%}
+#ios ol{padding-left:1.3em;font-size:17px}#ios li{margin:8px 0}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <svg class="scene" viewBox="0 0 800 230" role="img" aria-label="Puerto con grúa, buque portacontenedores y patio de contenedores">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b3f4a"/><stop offset="1" stop-color="#1b6f7e"/></linearGradient>
+    <g id="box"><rect width="46" height="22" rx="1"/><path d="M6 3v16M14 3v16M22 3v16M30 3v16M38 3v16" stroke="rgba(0,0,0,.22)" stroke-width="2"/></g></defs>
+    <rect width="800" height="230" fill="url(#sky)"/>
+    <circle cx="660" cy="52" r="26" fill="#ffd9a8" opacity=".85"/>
+    <rect y="168" width="800" height="62" fill="#0a3640"/>
+    <path d="M0 180 Q100 174 200 180 T400 180 T600 180 T800 180" stroke="#2c8796" stroke-width="2" fill="none" opacity=".6"/>
+    <path d="M300 150 L640 150 L612 190 L330 190 Z" fill="#14262b"/><path d="M300 150 L640 150 L636 156 L304 156Z" fill="#e4572e"/>
+    <use href="#box" x="340" y="128" fill="#e4572e"/><use href="#box" x="388" y="128" fill="#2f6fb0"/><use href="#box" x="436" y="128" fill="#f2b134"/><use href="#box" x="484" y="128" fill="#1f8a5b"/><use href="#box" x="532" y="128" fill="#e4572e"/>
+    <use href="#box" x="364" y="106" fill="#f2b134"/><use href="#box" x="412" y="106" fill="#e4572e"/><use href="#box" x="460" y="106" fill="#2f6fb0"/><use href="#box" x="508" y="106" fill="#8b5fbf"/>
+    <rect x="580" y="100" width="40" height="50" fill="#f4f8f8"/><rect x="586" y="108" width="28" height="8" fill="#0b3f4a"/>
+    <rect y="196" width="290" height="34" fill="#c9d3d5"/><rect y="196" width="290" height="5" fill="#9fb0b3"/>
+    <g fill="#f2b134"><rect x="140" y="40" width="8" height="156"/><rect x="200" y="40" width="8" height="156"/><rect x="120" y="34" width="330" height="10"/><path d="M148 60 L200 110 M200 60 L148 110" stroke="#f2b134" stroke-width="4"/></g>
+    <line x1="400" y1="44" x2="400" y2="88" stroke="#e9f2f3" stroke-width="2"/><use href="#box" x="377" y="88" fill="#1f8a5b"/>
+    <g id="yardBoxes"><use href="#box" x="14" y="174" fill="#53666a"/><use href="#box" x="64" y="174" fill="#53666a"/><use href="#box" x="14" y="152" fill="#53666a"/><use href="#box" x="64" y="152" fill="#53666a"/></g>
+  </svg>
+  <div class="wrap" style="padding-top:8px;padding-bottom:20px">
+    <div class="hud"><span>Misión Importación <small>· por el Lic. Pedro Maceda Rasmussen</small></span><span id="hud">Puntaje: 0 / 20</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="s-home">
+    <h1>Libera la carga en el Callao</h1>
+    <p class="lead">Eres un colaborador recién llegado a un operador de comercio exterior. Igual que el 93,3 % del personal estudiado en la tesis, empiezas con un nivel bajo. Supera los cuatro módulos del programa de asesoría, responde 20 retos reales de importación y lleva tus proyectos al nivel alto.</p>
+    <div class="row"><button class="btn" data-go="map">Empezar misión</button><button class="btn ghost" data-go="doc">Ver expediente de la tesis</button><button class="btn ghost installBtn hide" type="button">📲 Descargar app gratis</button></div>
+    <div class="card"><h3>Cómo se juega</h3>
+      <ul><li>Cada contenedor del patio es un módulo del programa y una dimensión de la tesis.</li>
+      <li>Lee la sesión informativa del módulo y luego responde 5 retos. Cada acierto vale 1 punto.</li>
+      <li>Al terminar los cuatro módulos verás tu "postest" y lo compararás con los resultados reales de la investigación.</li></ul></div>
+  </section>
+
+  <section id="s-map" class="hide">
+    <h2>Patio de contenedores</h2>
+    <p class="lead">Elige un contenedor para empezar su módulo. Libera los cuatro para obtener tu resultado final.</p>
+    <div class="yard" id="yard"></div>
+    <div class="row"><button class="btn hide" id="toFinal" data-go="final">Ver mi resultado final</button><button class="btn ghost" data-go="doc">Expediente de la tesis</button></div>
+  </section>
+
+  <section id="s-level" class="hide"><div id="level"></div></section>
+  <section id="s-final" class="hide"><div id="final"></div></section>
+
+  <section id="s-doc" class="hide doc">
+    <h2>Expediente de la tesis</h2>
+    <p class="lead">Servicios de asesoría en comercio internacional para optimizar los proyectos de importación en un operador de comercio exterior, Lima 2026. Maestría en Administración de Negocios (MBA), Universidad César Vallejo.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="tabBody" class="card"></div>
+    <div class="row"><button class="btn" data-go="map">Ir al patio</button><button class="btn ghost" data-go="home">Inicio</button></div>
+  </section>
+
+  <p class="foot">Juego educativo basado en la tesis de Pedro Jaime Maceda Rasmussen (asesor: Dr. Juan Martín Campos Huamán). Los retos son de práctica y no reproducen el instrumento original de la investigación.</p>
+</main>
+
+<!-- Barra de descarga -->
+<div id="install" class="hide" role="region" aria-label="Descargar la app">
+  <img src="icon-192.png" alt="">
+  <div class="t"><b>Misión Importación</b>App gratis · se instala con un toque</div>
+  <button class="btn installBtn" type="button">Descargar</button>
+  <button class="x" id="closeInstall" aria-label="Cerrar">×</button>
+</div>
+<div id="ios" class="hide" role="dialog" aria-label="Instalar en iPhone">
+  <div class="box">
+    <h3>Instala la app en tu iPhone</h3>
+    <ol>
+      <li>Toca el botón <strong>Compartir</strong> (el cuadrado con la flecha ↑) en Safari.</li>
+      <li>Elige <strong>"Agregar a pantalla de inicio"</strong>.</li>
+      <li>Toca <strong>Agregar</strong>. El ícono aparecerá junto a tus apps.</li>
+    </ol>
+    <button class="btn" id="iosOk" style="width:100%">Entendido</button>
+  </div>
+</div>
+
+<script>
+{
+const LV=[
+{id:'eco',c:'#e4572e',name:'Rentabilidad económica',mod:'Módulo 1',
+ brief:'Cada día que la mercancía pasa inmovilizada en aduana es un activo que no vende. Aquí aprendes a conectar la clasificación arancelaria, el valor en aduanas y los tiempos de despacho con el retorno sobre ventas (ROS) y sobre activos (ROA). Según Carballo et al. (2025), los trámites de importación en el Perú equivalen a pagar un arancel de hasta 18 %.',
+ qs:[
+ {q:'SUNAT duda del precio declarado de tu mercancía. Según el Acuerdo de Valoración de la OMC, ¿qué método se aplica primero?',o:['El valor de mercancías similares','El valor de transacción: el precio realmente pagado o por pagar','El valor deductivo','El valor que fije el especialista de aduanas'],a:1,e:'El primer método es el valor de transacción. Si tienes sustento documental (factura, contrato, pagos), reduces el riesgo de un ajuste de valor.'},
+ {q:'Vas a importar un producto nuevo y no estás seguro de su subpartida nacional. ¿Qué te da certeza antes de embarcar?',o:['Copiar la subpartida que usó un competidor','Solicitar una resolución anticipada de clasificación arancelaria a SUNAT','Declarar la subpartida con menor arancel','Esperar el canal de control'],a:1,e:'La resolución anticipada da certeza sobre la clasificación (y, por tanto, sobre los tributos) antes de la llegada. Es una de las recomendaciones de la tesis.'},
+ {q:'Tu contenedor queda 15 días inmovilizado por una observación. ¿Qué pasa con el ROA del proyecto?',o:['Sube, porque la mercancía conserva su valor','No cambia','Baja, porque el activo inmovilizado no genera ventas y suma costos','Solo cambia el ROS'],a:2,e:'Umar y Al-Faryan (2024) muestran que cuanto más permanecen las existencias, menor es el rendimiento sobre los activos.'},
+ {q:'Un proyecto vendió S/ 100 000 y dejó una utilidad neta de S/ 8 000. ¿Cuál es su retorno sobre ventas?',o:['0,8 %','8 %','12,5 %','80 %'],a:1,e:'ROS = utilidad neta ÷ ventas = 8 000 ÷ 100 000 = 8 %.'},
+ {q:'En el Perú, ¿sobre qué base se calcula el derecho ad valorem de una importación?',o:['El valor FOB','El valor EXW','El valor en aduana (CIF)','El precio de venta al cliente final'],a:2,e:'El ad valorem se aplica sobre el valor en aduana, que en el Perú se expresa en términos CIF (costo, seguro y flete).'}]},
+{id:'fin',c:'#2f6fb0',name:'Rentabilidad financiera',mod:'Módulo 2',
+ brief:'Fue la brecha más profunda de la tesis: al inicio, la mediana del grupo fue de cero aciertos. Aquí trabajas la liquidez, las divisas, la solvencia, el financiamiento y la cobertura de riesgos. Cerca del 15 % del comercio mundial se paga con cartas de crédito y cobranzas documentarias (Niepmann y Schmidt-Eisenlohr, 2017).',
+ qs:[
+ {q:'Compras por primera vez a un proveedor de otro país y quieres pagar solo si embarca con documentos conformes. ¿Qué usas?',o:['Transferencia por adelantado','Carta de crédito documentaria irrevocable','Pago en efectivo al llegar','Cuenta abierta a 90 días'],a:1,e:'En la carta de crédito el banco se compromete a pagar solo contra documentos que cumplan los términos. Protege a ambas partes.'},
+ {q:'Pagarás USD 50 000 dentro de 90 días y temes que suba el dólar. ¿Qué instrumento te cubre?',o:['Un forward (contrato a plazo) de compra de dólares','Un warrant','Una póliza de seguro de carga','Una cobranza documentaria'],a:0,e:'El forward fija hoy el tipo de cambio de una compra futura. Bachiller et al. (2021) hallaron que la cobertura con derivados aumenta el valor de las empresas.'},
+ {q:'Tu mercancía está en un almacén general de depósito y necesitas liquidez. ¿Qué documento puedes usar como garantía?',o:['La guía de remisión','El conocimiento de embarque vencido','El warrant emitido por el almacén','La factura proforma'],a:2,e:'El warrant es un título que representa la mercancía depositada y se puede endosar a un banco para obtener financiamiento.'},
+ {q:'Activo corriente: S/ 300 000. Pasivo corriente: S/ 200 000. ¿Cuál es la liquidez corriente?',o:['0,67','1,0','1,5','2,5'],a:2,e:'Liquidez corriente = activo corriente ÷ pasivo corriente = 1,5. Por cada sol de deuda de corto plazo hay 1,50 para cubrirla.'},
+ {q:'En una cobranza documentaria, ¿quién garantiza el pago?',o:['El banco del exportador','El banco del importador','Ningún banco: solo gestionan los documentos','SUNAT'],a:2,e:'En la cobranza los bancos solo tramitan documentos. A diferencia de la carta de crédito, no asumen el compromiso de pagar.'}]},
+{id:'ope',c:'#f2b134',name:'Rentabilidad operativa',mod:'Módulo 3',
+ brief:'Es la dimensión donde el personal partió mejor, porque vive a diario el almacenaje, la sobrestadía y los errores documentarios. Aquí ordenas esa experiencia: margen operativo, control de sobrecostos, punto de equilibrio, trazabilidad y gestión de contingencias.',
+ qs:[
+ {q:'Retiraste el contenedor del puerto, pero lo devuelves tarde al depósito de la naviera. ¿Qué cobro aplica?',o:['Demurrage (sobrestadía en el terminal)','Detention (uso prolongado del contenedor fuera del terminal)','Almacenaje aduanero','Flete marítimo'],a:1,e:'El demurrage se cobra mientras el contenedor sigue en el terminal. El detention se cobra cuando ya salió y pasan los días libres sin devolverlo.'},
+ {q:'Costos fijos: S/ 20 000. Precio por unidad: S/ 50. Costo variable por unidad: S/ 30. ¿Cuál es el punto de equilibrio?',o:['400 unidades','667 unidades','1 000 unidades','2 000 unidades'],a:2,e:'Punto de equilibrio = costos fijos ÷ (precio − costo variable) = 20 000 ÷ 20 = 1 000 unidades.'},
+ {q:'Tu DAM salió en canal rojo. ¿Qué significa?',o:['La mercancía tiene levante inmediato','Solo se revisarán los documentos','La mercancía será sometida a reconocimiento físico','La importación fue rechazada'],a:2,e:'El canal rojo implica reconocimiento físico. Planificarlo evita sorpresas de tiempo y de costo.'},
+ {q:'Detectas un error en la DAM ya numerada. ¿Cuál es la mejor acción?',o:['Esperar a que aduana no lo note','Solicitar la rectificación ante SUNAT lo antes posible','Anular la importación','Pedir al proveedor una nueva factura con otra fecha'],a:1,e:'Corregir a tiempo reduce el riesgo de multas y demoras en el levante. Gestionar las contingencias protege el margen.'},
+ {q:'Ventas: S/ 200 000. Utilidad operativa: S/ 30 000. Aparece un sobrecosto de almacenaje de S/ 6 000. ¿Cuál es el nuevo margen operativo?',o:['15 %','13 %','12 %','9 %'],a:2,e:'(30 000 − 6 000) ÷ 200 000 = 12 %. Un solo sobrecosto le quitó 3 puntos al margen.'}]},
+{id:'sat',c:'#1f8a5b',name:'Satisfacción empresarial',mod:'Módulo 4',
+ brief:'Fue la dimensión que menos creció y la que más refuerzo necesita, sobre todo en la certificación OEA y la trazabilidad. Aquí trabajas la competitividad estratégica, el cumplimiento de metas y de normas, las tecnologías de información y la reputación corporativa.',
+ qs:[
+ {q:'¿Cuál es un beneficio estratégico de la certificación de Operador Económico Autorizado (OEA)?',o:['Exoneración total de tributos','Menos controles y un despacho más ágil, junto con mayor confianza ante la aduana y los clientes','Permiso para importar mercancías prohibidas','No presentar la declaración aduanera'],a:1,e:'El OEA certifica a operadores confiables y seguros. A cambio reciben facilidades de control. Fue la pregunta con menos aciertos en el postest de la tesis (73,3 %).'},
+ {q:'Importas alimentos que requieren permiso sanitario. ¿Por qué plataforma gestionas ese trámite?',o:['La VUCE (Ventanilla Única de Comercio Exterior)','El portal de la naviera','Un correo al almacén','El sistema del banco'],a:0,e:'La VUCE centraliza los permisos de las entidades de control, como DIGESA, para las mercancías restringidas.'},
+ {q:'Un cliente pregunta todos los días dónde está su carga. ¿Qué práctica mejora su satisfacción?',o:['Responder solo cuando llegue','Un sistema de trazabilidad con estados en línea y alertas','Enviar la factura otra vez','Derivarlo a la naviera'],a:1,e:'Gupta et al. (2023) muestran que la precisión de la información y el desempeño operativo influyen directamente en la satisfacción del cliente.'},
+ {q:'Llega una mercancía restringida sin el permiso de la entidad competente. ¿Qué ocurre?',o:['Se entrega igual','No se podrá retirar hasta regularizar, con riesgo de sanciones, demoras y costos','Se paga un recargo y sale ese mismo día','El permiso se tramita después de la venta'],a:1,e:'Cumplir las normas antes de embarcar es parte de la calidad del servicio y protege la reputación del operador.'},
+ {q:'¿Qué indicador mide mejor el cumplimiento de metas de servicio con el cliente importador?',o:['Número de correos enviados','Porcentaje de operaciones entregadas a tiempo y completas (OTIF)','Cantidad de proveedores','Horas extra del personal'],a:1,e:'El OTIF (on time, in full) mide si cumples lo prometido. Se conecta con la competitividad y la reputación.'}]}
+];
+const PRE=[0.80,0.87,1.20,1.00],POST=[4.40,4.87,4.73,4.40];
+const score=LV.map(()=>null);
+const $=id=>document.getElementById(id);
+const total=()=>score.reduce((a,b)=>a+(b||0),0);
+const lvlTot=t=>t<=6?'Bajo':t<=13?'Medio':'Alto';
+const lvlDim=t=>t<=1?'Bajo':t<=3?'Medio':'Alto';
+
+function show(name){
+  ['home','map','level','final','doc'].forEach(n=>$('s-'+n).classList.toggle('hide',n!==name));
+  if(name==='map')drawYard();
+  if(name==='final')drawFinal();
+  if(name==='doc')drawTab(curTab);
+  $('hud').textContent='Puntaje: '+total()+' / 20 · Nivel '+lvlTot(total()).toLowerCase();
+  window.scrollTo({top:0});
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)show(b.dataset.go)});
+
+function drawYard(){
+  $('yard').innerHTML=LV.map((l,i)=>`<button class="cont${score[i]!==null?' done':''}" style="--c:${l.c}" data-lv="${i}">
+    <span class="st">${score[i]===null?'Bloqueado en aduana':'Liberado · '+score[i]+'/5'}</span>
+    <small>${l.mod}</small><b>${l.name}</b><small>5 retos</small></button>`).join('');
+  $('toFinal').classList.toggle('hide',score.some(s=>s===null));
+  document.querySelectorAll('#yardBoxes use').forEach((u,i)=>u.setAttribute('fill',score[i]!==null?LV[i].c:'#53666a'));
+}
+$('yard').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(b)startLevel(+b.dataset.lv)});
+
+let cur=0,qi=0,hits=0;
+function startLevel(i){cur=i;qi=0;hits=0;const l=LV[i];
+  $('level').innerHTML=`<span class="tag" style="--c:${l.c}">${l.mod}</span><h2>${l.name}</h2>
+  <div class="card"><h3>Sesión informativa</h3><p>${l.brief}</p><button class="btn" id="goQ">Empezar los retos</button></div>`;
+  show('level');$('goQ').onclick=drawQ;}
+function drawQ(){const l=LV[cur],q=l.qs[qi];
+  $('level').innerHTML=`<span class="tag" style="--c:${l.c}">${l.mod} · Reto ${qi+1} de 5</span><h2>${l.name}</h2>
+  <div class="bar"><i style="width:${qi/5*100}%"></i></div>
+  <div class="card"><p class="q">${q.q}</p><div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}">${String.fromCharCode(65+k)}. ${o}</button>`).join('')}</div><div id="fb"></div></div>`;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k));}
+function answer(k){const q=LV[cur].qs[qi],ok=k===q.a;if(ok)hits++;
+  document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const j=+b.dataset.k;if(j===q.a)b.classList.add('right');else if(j===k)b.classList.add('wrong')});
+  $('fb').innerHTML=`<div class="fb${ok?'':' no'}"><strong>${ok?'¡Carga liberada!':'Observación de aduana.'}</strong> ${q.e}</div>
+  <div class="row"><button class="btn" id="nx">${qi<4?'Siguiente reto':'Cerrar módulo'}</button></div>`;
+  $('nx').onclick=()=>{qi++;if(qi<5)drawQ();else endLevel()};$('nx').focus();}
+function endLevel(){score[cur]=hits;const l=LV[cur];
+  $('level').innerHTML=`<span class="tag" style="--c:${l.c}">${l.mod} completado</span><h2>${l.name}</h2>
+  <div class="card"><div class="big">${hits}/5</div><p>Tu nivel en esta dimensión: <strong>${lvlDim(hits)}</strong>. En la tesis, el grupo pasó de un promedio de ${PRE[cur].toFixed(2).replace('.',',')} a ${POST[cur].toFixed(2).replace('.',',')} sobre 5 en esta dimensión.</p>
+  <div class="row"><button class="btn" data-go="map">Volver al patio</button><button class="btn ghost" id="again">Repetir módulo</button></div></div>`;
+  $('again').onclick=()=>startLevel(cur);$('hud').textContent='Puntaje: '+total()+' / 20';}
+
+function drawFinal(){const t=total(),f=n=>n.toFixed(2).replace('.',',');
+  const rows=LV.map((l,i)=>`<div><div class="l">${l.name}<span>tú ${score[i]} · tesis ${f(PRE[i])} → ${f(POST[i])}</span></div>
+   <div class="m"><i style="width:${PRE[i]/5*100}%;background:#9fb0b3"></i></div>
+   <div class="m"><i style="width:${POST[i]/5*100}%;background:var(--sea)"></i></div>
+   <div class="m"><i style="width:${score[i]/5*100}%;background:${l.c}"></i></div></div>`).join('');
+  $('final').innerHTML=`<h2>Tu postest: nivel ${lvlTot(t).toLowerCase()}</h2>
+  <div class="card"><div class="big">${t}/20</div>
+  <p>${t>=14?'¡Misión cumplida! Llegaste al nivel alto, como el 100 % de los colaboradores después del programa.':t>=7?'Vas por buen camino: nivel medio. Repite los módulos con menos aciertos para llegar al nivel alto.':'Todavía estás en nivel bajo, como el 93,3 % del personal antes del programa. Repite los módulos y vuelve a intentarlo.'}</p>
+  <p>En la tesis, el puntaje promedio subió de <strong>3,87</strong> a <strong>18,40</strong> sobre 20 (Wilcoxon Z = −3,419; p &lt; 0,001; efecto grande r = 0,88).</p></div>
+  <div class="card"><h3>Tú frente a la investigación</h3><div class="cmp">${rows}</div>
+  <div class="legend"><span><i style="background:#9fb0b3"></i>Pretest de la tesis</span><span><i style="background:var(--sea)"></i>Postest de la tesis</span><span><i style="background:var(--acc)"></i>Tu resultado</span></div></div>
+  <div class="row"><button class="btn" data-go="doc">Leer el expediente completo</button><button class="btn ghost" id="reset">Jugar de nuevo</button></div>`;
+  $('reset').onclick=()=>{score.fill(null);show('home')};}
+
+const TABS=[
+['Introducción',`<h3>El problema</h3><p>Importar ya no cuesta caro solo por los aranceles. Lo que más encarece una operación es manejar mal los trámites aduaneros, financieros y logísticos.</p>
+<ul><li><strong>En el mundo:</strong> facilitar el comercio reduciría los costos comerciales en 14,3 % (OMC). El 41 % de las solicitudes de financiamiento de las pymes es rechazado (ADB, 2025).</li>
+<li><strong>En el Perú:</strong> en 2025 se importó un récord de US$ 60 814 millones. Aun así, el país ocupó el puesto 44 de 50 del informe Business Ready en comercio internacional. Los trámites equivalen a un arancel de hasta 18 % (Carballo et al., 2025).</li>
+<li><strong>En la empresa:</strong> el 93,3 % del personal tenía un nivel bajo de conocimiento técnico, con riesgo de rectificaciones de la DAM, ajustes de valor, demoras en el levante, almacenaje, demurrage y detention.</li></ul>
+<h3>Pregunta e hipótesis</h3><p>¿Qué efecto tiene un programa de gestión de servicios de asesoría en comercio internacional sobre el éxito de los proyectos de importación, medido por el conocimiento de los colaboradores? La hipótesis es que lo mejora de forma significativa en cuatro dimensiones: rentabilidad económica, financiera y operativa, y satisfacción empresarial.</p>
+<h3>Teorías</h3><p>Capital humano, la empresa basada en el conocimiento, los intermediarios del comercio internacional y el modelo de evaluación de Kirkpatrick. Se relaciona con el ODS 9, meta 9.3.</p>`],
+['Metodología',`<p>Se midió cuánto sabía el personal, se ejecutó el programa y se volvió a medir.</p>
+<table class="stack"><thead><tr><th>Elemento</th><th>Detalle</th></tr></thead><tbody>
+<tr><td>Tipo</td><td>Aplicada, cuantitativa y preexperimental (O₁ – X – O₂), con alcance explicativo</td></tr>
+<tr><td>Participantes</td><td>15 colaboradores de gerencia, tesorería y logística, de una población de 53</td></tr>
+<tr><td>Programa</td><td>4 módulos, 20 sesiones en 4 semanas</td></tr>
+<tr><td>Instrumento</td><td>Test de 20 preguntas (5 por dimensión): bajo 0–6, medio 7–13, alto 14–20</td></tr>
+<tr><td>Validez</td><td>4 jueces expertos, V de Aiken = 0,997</td></tr>
+<tr><td>Confiabilidad</td><td>KR-20 = 0,865 (buena)</td></tr>
+<tr><td>Análisis</td><td>Shapiro-Wilk y Wilcoxon (datos no normales); tamaño del efecto r = |Z|/√N</td></tr></tbody></table>`],
+['Resultados',`<table><thead><tr><th>Medida</th><th class="n">Pretest</th><th class="n">Postest</th><th class="n">r</th></tr></thead><tbody>
+<tr><td>Puntaje total (sobre 20)</td><td class="n">3,87</td><td class="n">18,40</td><td class="n">0,88</td></tr>
+<tr><td>Rentabilidad económica (sobre 5)</td><td class="n">0,80</td><td class="n">4,40</td><td class="n">0,90</td></tr>
+<tr><td>Rentabilidad financiera</td><td class="n">0,87</td><td class="n">4,87</td><td class="n">0,89</td></tr>
+<tr><td>Rentabilidad operativa</td><td class="n">1,20</td><td class="n">4,73</td><td class="n">0,86</td></tr>
+<tr><td>Satisfacción empresarial</td><td class="n">1,00</td><td class="n">4,40</td><td class="n">0,89</td></tr></tbody></table>
+<p>El personal en nivel alto pasó de 0 % a 100 %. Las 15 personas mejoraron (Z = −3,419; p &lt; 0,001) y la dispersión bajó de 1,885 a 0,986: el grupo quedó más parejo. Lo que más creció fue la dimensión financiera. La satisfacción empresarial fue la que menos creció, y en ella la pregunta sobre el OEA tuvo solo 73,3 % de aciertos.</p>`],
+['Discusión',`<p>El programa funcionó porque usó casos reales del Perú (canal rojo, ajustes de valor de SUNAT, DIGESA, VUCE) y no teoría general.</p>
+<ul><li><strong>Coincide con</strong> McKenzie (2021) y Cusolito et al. (2023): la capacitación funciona cuando es específica y está adaptada al contexto.</li>
+<li><strong>Contrasta con</strong> Iacovone et al. (2025), que no hallaron efecto. Ellos midieron ventas (nivel 4 de Kirkpatrick) y esta tesis mide aprendizaje (nivel 2), con un programa más focalizado.</li>
+<li><strong>Hallazgo clave:</strong> gerencia, tesorería y logística ahora comparten un mismo lenguaje técnico (Grant, 1996).</li>
+<li><strong>Límites:</strong> no hubo grupo de control, la muestra fue pequeña, se usó el mismo test dos veces y hubo efecto techo. Se midió conocimiento, no todavía rentabilidad real.</li></ul>`],
+['Conclusiones',`<ul><li><strong>General:</strong> el programa mejoró de forma significativa el conocimiento para el éxito de las importaciones (de 3,87 a 18,40) y emparejó el nivel del grupo.</li>
+<li><strong>Económica:</strong> el personal conecta la clasificación, el valor y los tiempos de despacho con el ROS y el ROA.</li>
+<li><strong>Financiera:</strong> era la brecha más profunda (cartas de crédito, forwards, warrants) y fue la que mejor respondió.</li>
+<li><strong>Operativa:</strong> la experiencia práctica se ordenó en criterios de margen, punto de equilibrio, trazabilidad y contingencias.</li>
+<li><strong>Satisfacción empresarial:</strong> mejoró, pero es la que más refuerzo necesita, sobre todo en el OEA.</li></ul>`],
+['Recomendaciones',`<table class="stack"><thead><tr><th>Para</th><th>Acción</th></tr></thead><tbody>
+<tr><td>Gerencia general</td><td>Hacer permanente el programa: una edición al año, actualizaciones semestrales y extenderlo a los 38 colaboradores restantes</td></tr>
+<tr><td>Importaciones</td><td>Lista de verificación obligatoria de clasificación y valor antes de numerar la DAM, con resoluciones anticipadas</td></tr>
+<tr><td>Tesorería</td><td>Matriz de decisión de instrumentos financieros según el monto y el riesgo de cada operación</td></tr>
+<tr><td>Logística</td><td>Tablero de control de tiempos y sobrecostos por operación</td></tr>
+<tr><td>Gerencia comercial</td><td>Taller sobre OEA y trazabilidad, y evaluar la certificación del operador</td></tr>
+<tr><td>Investigadores</td><td>Repetir el estudio con grupo de control, una muestra mayor, seguimiento a 3–6 meses y tests paralelos más difíciles</td></tr></tbody></table>`]
+];
+let curTab=0;
+$('tabs').innerHTML=TABS.map((t,i)=>`<button class="tab" role="tab" data-t="${i}">${t[0]}</button>`).join('');
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)drawTab(+b.dataset.t)});
+function drawTab(i){curTab=i;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',+b.dataset.t===i));$('tabBody').innerHTML=`<h3>${TABS[i][0]}</h3>`+TABS[i][1];}
+show('home');
+
+/* ===== App instalable (PWA): descarga gratis con ícono ===== */
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let deferred=null;
+const bar=$('install'),btns=document.querySelectorAll('.installBtn');
+function offer(){if(standalone)return;bar.classList.remove('hide');btns.forEach(b=>b.classList.remove('hide'));}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;offer();});
+addEventListener('appinstalled',()=>{bar.classList.add('hide');btns.forEach(b=>b.classList.add('hide'));deferred=null;});
+if(isIOS&&!standalone)offer();
+async function install(){
+  if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;bar.classList.add('hide');}
+  else if(isIOS){$('ios').classList.remove('hide');}
+  else{alert('Abre el menú ⋮ del navegador y elige "Instalar app" o "Agregar a pantalla de inicio".');}
+}
+btns.forEach(b=>b.addEventListener('click',install));
+$('closeInstall').onclick=()=>bar.classList.add('hide');
+$('iosOk').onclick=()=>$('ios').classList.add('hide');
+/* Con el enlace ?instalar la ventana de descarga se abre sola en iPhone y el primer toque instala en Android */
+if(/[?&]instalar/.test(location.search)&&!standalone){
+  if(isIOS)$('ios').classList.remove('hide');
+  else document.addEventListener('click',function once(e){if(deferred&&!e.target.closest('.installBtn')){install();}document.removeEventListener('click',once,true);},true);
+}
+}
+</script>
+</body>
+</html>
